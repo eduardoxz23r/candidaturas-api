@@ -1,0 +1,14 @@
+spring:
+  application:
+    name: candidaturas-api
+  datasource:
+    url: jdbc:postgresql://localhost:5433/${BANCO_NOME}
+    username: ${BANCO_USER}
+    password: ${BANCO_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+server:
+  port: 8082

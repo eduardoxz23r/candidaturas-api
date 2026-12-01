@@ -1,0 +1,46 @@
+package com.eduardo.candidaturasapi;
+
+import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/candidaturas")
+public class CandidaturaController {
+
+    private final CandidaturaService candidaturaService;
+
+    public CandidaturaController(CandidaturaService candidaturaService) {
+        this.candidaturaService = candidaturaService;
+    }
+
+    @ResponseStatus(HttpStatus.CREATED)
+    @PostMapping
+    public Candidatura cadastrar(@RequestBody @Valid CandidaturaRequest request) {
+        return candidaturaService.salvar(request);
+    }
+
+    @GetMapping
+    public List<Candidatura> listar() {
+        return candidaturaService.listar();
+    }
+
+    @ResponseStatus(HttpStatus.OK)
+    @GetMapping("/{id}")
+    public Candidatura buscarPorId(@PathVariable Long id) {
+        return candidaturaService.buscarPorId(id);
+    }
+
+    @PutMapping("/{id}")
+    public Candidatura atualizar(@PathVariable Long id, @RequestBody @Valid CandidaturaRequest request) {
+        return candidaturaService.atualizar(id, request);
+    }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deletar(@PathVariable Long id) {
+        candidaturaService.deletar(id);
+    }
+}

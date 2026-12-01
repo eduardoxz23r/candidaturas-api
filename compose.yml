@@ -1,0 +1,10 @@
+services:
+  db:
+    image: postgres:17
+    restart: always
+    ports:
+      - "5433:5432"
+    environment:
+      POSTGRES_DB: ${BANCO_NOME}
+      POSTGRES_USER: ${BANCO_USER}
+      POSTGRES_PASSWORD: ${BANCO_PASSWORD}
