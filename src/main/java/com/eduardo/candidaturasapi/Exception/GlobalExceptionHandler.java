@@ -1,6 +1,7 @@
 package com.eduardo.candidaturasapi.Exception;
 
 import org.springframework.http.HttpStatus;
+import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseStatus;
@@ -20,5 +21,11 @@ public class GlobalExceptionHandler{
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     public String tratarException(MethodArgumentNotValidException ex) {
         return ex.getBindingResult().getFieldErrors().get(0).getDefaultMessage();
+    }
+
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public String tratarExceptionHttp(HttpMessageNotReadableException ex) {
+        return "JSON inválido. Confira o formato dos campos e use um status válido: ENVIADA, ENTREVISTA, REJEITADA ou APROVADA.";
     }
 }
