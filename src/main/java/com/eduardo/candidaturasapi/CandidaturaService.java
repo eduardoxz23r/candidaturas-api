@@ -30,12 +30,17 @@ public class CandidaturaService {
     }
 
     // Metodo Listar
-    public List<Candidatura> listar() {
-        return candidaturaRepository.findAll();
+    public List<Candidatura> listar(String empresa) {
+
+        if (empresa == null) {
+            return candidaturaRepository.findAll();
+        }
+        return candidaturaRepository.findByEmpresa(empresa);
     }
 
     // Busca por ID
     public Candidatura buscarPorId(Long id) {
+
         var buscarCandidatura = candidaturaRepository.findById(id);
 
         if (buscarCandidatura.isEmpty()) {

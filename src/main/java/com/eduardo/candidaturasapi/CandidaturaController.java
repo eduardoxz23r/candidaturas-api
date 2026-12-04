@@ -23,8 +23,8 @@ public class CandidaturaController {
     }
 
     @GetMapping
-    public List<Candidatura> listar() {
-        return candidaturaService.listar();
+    public List<Candidatura> listar(@RequestParam(required = false) String empresa) {
+        return candidaturaService.listar(empresa);
     }
 
     @ResponseStatus(HttpStatus.OK)
