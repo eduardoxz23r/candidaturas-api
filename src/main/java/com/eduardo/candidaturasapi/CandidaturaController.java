@@ -43,4 +43,9 @@ public class CandidaturaController {
     public void deletar(@PathVariable Long id) {
         candidaturaService.deletar(id);
     }
+
+    @PatchMapping("/{id}")
+    public Candidatura atualizarStatus(@PathVariable Long id, @RequestBody @Valid AtualizarStatusRequest atualizarStatusRequest) {
+        return candidaturaService.atualizarStatus(id, atualizarStatusRequest);
+    }
 }
