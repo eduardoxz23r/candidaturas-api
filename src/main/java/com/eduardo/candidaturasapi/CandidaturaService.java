@@ -71,6 +71,7 @@ public class CandidaturaService {
         candidaturaRepository.delete(procurarCandidatura);
     }
 
+    // Metodo AtualizarStatus
     public Candidatura atualizarStatus(Long id, AtualizarStatusRequest request) {
 
         Candidatura candidatura = buscarPorId(id);
@@ -79,5 +80,4 @@ public class CandidaturaService {
 
         return candidaturaRepository.save(candidatura);
     }
-
 }
