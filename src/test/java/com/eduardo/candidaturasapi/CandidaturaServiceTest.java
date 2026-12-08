@@ -43,23 +43,18 @@ public class CandidaturaServiceTest {
         // Oq Eu espero
         assertEquals(candidatura, buscarCandidatura);
         assertEquals("Accenture", buscarCandidatura.getEmpresa());
-
     }
 
     @Test
     void buscarPorIdInexistenteTeste() {
-
-
         when(candidaturaRepository.findById(1L)).thenReturn(Optional.empty());
-
 
         assertThrows(CandidaturaNaoEncontradaException.class, () -> candidaturaService.buscarPorId(1L));
     }
 
     @Test
-    void listarComValorNullTeste() {
+    void listarComEmpresaTeste() {
         Candidatura candidatura = new Candidatura();
-
 
         candidatura.setEmpresa("Accenture");
 
@@ -67,6 +62,6 @@ public class CandidaturaServiceTest {
 
         var resultado = candidaturaService.listar("Accenture");
 
-        assertEquals(resultado, resultado.size());
+        assertEquals(1L, resultado.size());
     }
 }
