@@ -1,0 +1,40 @@
+# Candidaturas API
+
+API REST para registrar e controlar candidaturas de vagas. Permite cadastrar, consultar, atualizar, listar e remover candidaturas, com os dados guardados em PostgreSQL
+
+Os testes automatizados usam JUnit 5 e Mockito, e um CI no GitHub Actions roda os testes a cada push
+
+## Tecnologias
+
+- Java 21
+- Spring Boot
+- Spring Data JPA
+- PostgreSQL
+- Maven
+- Docker
+- Mockito
+- JUnit 5
+- GitHub Actions
+
+## Como rodar?
+
+1. Abra o Docker Desktop e espere aparecer o Engine running
+2. Copie o arquivo `.env.example` para o `.env` na raiz do projeto e preencha as variáveis `BANCO_NOME`, `BANCO_USER` e `BANCO_PASSWORD`.
+3. No terminal, rode o `docker compose up -d`
+4. No IntelliJ, vá em Run → Edit Configurations e aponte o arquivo .env no campo "Environment variables".
+5. Rode a aplicação com o botão `Run`
+6. API fica em http://localhost:8082/candidaturas
+
+
+## Endpoints
+
+| Método | URL                            | O que faz                                   |
+|--------|--------------------------------|---------------------------------------------|
+| POST   | `/candidaturas`                | Cadastra uma candidatura                    |
+| GET    | `/candidaturas`                | Lista todas as candidaturas salvas          |
+| GET    | `/candidaturas?empresa=Nome`   | Lista as candidaturas de uma empresa        |
+| GET    | `/candidaturas/{id}`           | Busca uma candidatura pelo `id`             |
+| PUT    | `/candidaturas/{id}`           | Atualiza a candidatura pelo `id`            |
+| PATCH  | `/candidaturas/{id}`           | Atualiza só o status da candidatura         |
+| DELETE | `/candidaturas/{id}`           | Remove a candidatura pelo `id`              |
+
