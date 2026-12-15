@@ -38,3 +38,36 @@ Os testes automatizados usam JUnit 5 e Mockito, e um CI no GitHub Actions roda o
 | PATCH  | `/candidaturas/{id}`           | Atualiza só o status da candidatura         |
 | DELETE | `/candidaturas/{id}`           | Remove a candidatura pelo `id`              |
 
+
+## Exemplo de cadastro
+
+`POST /candidaturas`
+
+```json
+{
+  "empresa": "Accenture",
+  "cargo": "Estagiário Java",
+  "status": "ENVIADA",
+  "dataCandidatura": "2026-12-15",
+  "linkVaga": "https://exemplo.com/vaga"
+}
+```
+
+Status aceitos: `ENVIADA`, `ENTREVISTA`, `REJEITADA`, `APROVADA`.
+
+## Validações e erros
+
+A API valida os dados de entrada e devolve mensagens claras.
+
+| Situação | Status | Resposta |
+|---|---|---|
+| Campo obrigatório vazio (ex.: empresa) | 400 | `Não é permitido o nome da empresa vazio!` |
+| JSON inválido ou status inexistente | 400 | `JSON inválido. Confira o formato dos campos e use um status válido: ENVIADA, ENTREVISTA, REJEITADA ou APROVADA.` |
+| Candidatura não encontrada | 404 | `Candidatura não encontrada!` |
+
+## Como rodar os testes
+
+```
+mvn test
+```
+
