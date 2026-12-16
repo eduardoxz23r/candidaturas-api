@@ -1,6 +1,10 @@
-package com.eduardo.candidaturasapi;
+package com.eduardo.candidaturasapi.service;
 
-import com.eduardo.candidaturasapi.Exception.CandidaturaNaoEncontradaException;
+import com.eduardo.candidaturasapi.dto.AtualizarStatusRequest;
+import com.eduardo.candidaturasapi.model.Candidatura;
+import com.eduardo.candidaturasapi.repository.CandidaturaRepository;
+import com.eduardo.candidaturasapi.dto.CandidaturaRequest;
+import com.eduardo.candidaturasapi.exception.CandidaturaNaoEncontradaException;
 import org.springframework.stereotype.Service;
 
 import java.util.List;

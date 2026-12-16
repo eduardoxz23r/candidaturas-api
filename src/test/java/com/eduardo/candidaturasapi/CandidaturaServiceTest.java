@@ -1,6 +1,9 @@
 package com.eduardo.candidaturasapi;
 
-import com.eduardo.candidaturasapi.Exception.CandidaturaNaoEncontradaException;
+import com.eduardo.candidaturasapi.exception.CandidaturaNaoEncontradaException;
+import com.eduardo.candidaturasapi.model.Candidatura;
+import com.eduardo.candidaturasapi.repository.CandidaturaRepository;
+import com.eduardo.candidaturasapi.service.CandidaturaService;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;

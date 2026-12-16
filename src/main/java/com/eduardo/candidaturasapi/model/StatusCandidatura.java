@@ -1,4 +1,4 @@
-package com.eduardo.candidaturasapi;
+package com.eduardo.candidaturasapi.model;
 
 public enum StatusCandidatura {
     ENVIADA,

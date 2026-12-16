@@ -1,5 +1,6 @@
-package com.eduardo.candidaturasapi;
+package com.eduardo.candidaturasapi.dto;
 
+import com.eduardo.candidaturasapi.model.StatusCandidatura;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
 

@@ -1,4 +1,4 @@
-package com.eduardo.candidaturasapi.Exception;
+package com.eduardo.candidaturasapi.exception;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.converter.HttpMessageNotReadableException;
