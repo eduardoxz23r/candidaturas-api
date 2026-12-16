@@ -1,4 +1,4 @@
-package com.eduardo.candidaturasapi.Exception;
+package com.eduardo.candidaturasapi.exception;
 
 public class CandidaturaNaoEncontradaException extends IllegalArgumentException {
     public CandidaturaNaoEncontradaException() {

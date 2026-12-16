@@ -1,5 +1,9 @@
-package com.eduardo.candidaturasapi;
+package com.eduardo.candidaturasapi.controller;
 
+import com.eduardo.candidaturasapi.dto.AtualizarStatusRequest;
+import com.eduardo.candidaturasapi.model.Candidatura;
+import com.eduardo.candidaturasapi.dto.CandidaturaRequest;
+import com.eduardo.candidaturasapi.service.CandidaturaService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;

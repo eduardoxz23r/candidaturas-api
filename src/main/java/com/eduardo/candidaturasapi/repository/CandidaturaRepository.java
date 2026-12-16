@@ -1,5 +1,6 @@
-package com.eduardo.candidaturasapi;
+package com.eduardo.candidaturasapi.repository;
 
+import com.eduardo.candidaturasapi.model.Candidatura;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;
