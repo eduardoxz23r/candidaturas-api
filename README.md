@@ -1,8 +1,11 @@
 # Candidaturas API
 
+![CI](https://github.com/eduardoxz23r/candidaturas-api/actions/workflows/ci.yml/badge.svg?branch=main)
+![CD](https://github.com/eduardoxz23r/candidaturas-api/actions/workflows/cd.yml/badge.svg?branch=main)
+
 API REST para registrar e controlar candidaturas de vagas. Permite cadastrar, consultar, atualizar, listar e remover candidaturas, com os dados guardados em PostgreSQL
 
-Os testes automatizados usam JUnit 5 e Mockito, e um CI no GitHub Actions roda os testes a cada push
+Os testes automatizados usam JUnit 5 e Mockito, e um CI roda os testes a cada push e um CD publica a imagem Docker a cada merge na main
 
 ## Tecnologias
 
@@ -15,6 +18,7 @@ Os testes automatizados usam JUnit 5 e Mockito, e um CI no GitHub Actions roda o
 - Mockito
 - JUnit 5
 - GitHub Actions
+- GitHub Container Registry (GHCR)
 
 ## Como rodar?
 
@@ -68,6 +72,25 @@ A API valida os dados de entrada e devolve mensagens claras.
 ## Como rodar os testes
 
 ```
-mvn test
+.\mvnw test
+
+```
+
+## CI/CD
+
+- **CI:** a cada push e pull request, o GitHub Actions compila o projeto e roda os testes.
+- **CD:** a cada merge na `main`, o GitHub Actions gera o jar, monta a imagem Docker e publica no GitHub Container Registry (GHCR).
+
+Para baixar a imagem publicada:
+
+```
+docker pull ghcr.io/eduardoxz23r/candidaturas-api:latest
+```
+
+Para montar a imagem localmente:
+
+```
+.\mvnw clean package
+docker build -t candidaturas-api .
 ```
 
